@@ -2,7 +2,7 @@
 
 namespace Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator;
 
-class ContainerIconAnyOfAnyOfConstraint extends \Symfony\Component\Validator\Constraints\Compound
+class ContainerIconAnyOfAnyOf0Constraint extends \Symfony\Component\Validator\Constraints\Compound
 {
     protected function getConstraints($options): array
     {

@@ -1,17 +1,17 @@
 <?php
 
-namespace Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Normalizer;
+namespace Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Normalizer;
 
 use Jane\Component\JsonSchemaRuntime\Reference;
-use Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Runtime\Normalizer\CheckArray;
-use Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Runtime\Normalizer\ValidatorTrait;
+use Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Runtime\Normalizer\CheckArray;
+use Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Runtime\Normalizer\ValidatorTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
-class ContainerIconAnyOfAnyOfNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class HolderInlineObjectsOneOf0Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
 {
     use DenormalizerAwareTrait;
     use NormalizerAwareTrait;
@@ -19,15 +19,15 @@ class ContainerIconAnyOfAnyOfNormalizer implements DenormalizerInterface, Normal
     use ValidatorTrait;
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        return $type === \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\ContainerIconAnyOfAnyOf::class;
+        return $type === \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf0::class;
     }
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        return is_object($data) && get_class($data) === \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\ContainerIconAnyOfAnyOf::class;
+        return is_object($data) && get_class($data) === \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf0::class;
     }
     public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
-        $object = new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\ContainerIconAnyOfAnyOf();
+        $object = new \Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf0();
         if (null === $data || false === \is_array($data)) {
             return $object;
         }
@@ -37,12 +37,9 @@ class ContainerIconAnyOfAnyOfNormalizer implements DenormalizerInterface, Normal
         if (isset($data['$recursiveRef'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($data, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint()));
-        }
-        if (\array_key_exists('url', $data)) {
-            $object->url = $data['url'];
-            unset($data['url']);
+        if (\array_key_exists('one', $data)) {
+            $object->one = $data['one'];
+            unset($data['one']);
         }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
@@ -54,21 +51,18 @@ class ContainerIconAnyOfAnyOfNormalizer implements DenormalizerInterface, Normal
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if (array_key_exists('url', get_object_vars($data)) && null !== ($data->url ?? null)) {
-            $dataArray['url'] = $data->url;
+        if (array_key_exists('one', get_object_vars($data)) && null !== ($data->one ?? null)) {
+            $dataArray['one'] = $data->one;
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;
             }
         }
-        if (!($context['skip_validation'] ?? false)) {
-            $this->validate($dataArray, $this->getValidationConstraint(\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint::class, static fn() => new \Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Validator\ContainerIconAnyOfAnyOfConstraint()));
-        }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array
     {
-        return [\Jane\Component\OpenApi31\Tests\Expected\NullableAllofInOneof\Model\ContainerIconAnyOfAnyOf::class => false];
+        return [\Jane\Component\OpenApi31\Tests\Expected\OneOfObjectType\Model\HolderInlineObjectsOneOf0::class => false];
     }
 }
